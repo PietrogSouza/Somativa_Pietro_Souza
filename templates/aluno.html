@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Alunos</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #85d8ce, #6495ed);
+            color: #333;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: #fff;
+            text-align: center;
+            padding: 1em;
+        }
+
+        .aluno-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-gap: 20px;
+            max-width: 1200px;
+            margin: 2em auto;
+            justify-items: center;
+        }
+
+        .aluno-cartao {
+            width: 250px;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+
+        .aluno-foto {
+            max-width: 100%;
+            height: 0;
+            padding-bottom: 103%; /* Mantém a proporção 300x309 */
+            object-fit: cover;
+            object-position: center; /* Centraliza o corte */
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+
+        .aluno-foto img{
+            width: 100%;
+        }
+
+        .aluno-info {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 0 0 8px 8px;
+            text-align: center;
+        }
+
+        .aluno-nome {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px; /* Adicionando espaço entre a foto e o nome */
+        }
+
+        .aluno-status {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .botoes{
+            display: flex;
+        }
+
+        .botoes a{
+            width: 100%;
+            margin: 5px;
+        }
+
+        .botao-alterar {
+            padding: 12px;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #4caf50;
+            color: #fff;
+            border-radius: 0 0 8px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Página de Alunos</h1>
+        <h4>(Utilizar a tabela tb_aluno)</h4>
+    </header>
+
+    <div class="aluno-container">
+        <!-- Aluno de exemplo -->
+        {% for aluno in alunos %}
+        <div class="aluno-cartao">
+            <div class="aluno-foto">
+                <img src="{{aluno.foto}}" alt="Foto do Aluno 3">
+                <div class="aluno-info">
+                    <div class="aluno-nome">{{aluno.nome}}</div>
+                    <div class="aluno-status" id="status3">Aprovado</div>
+                    <div class="botoes">
+                        <a href="" ><button class="botao-alterar" style="background-color: rgb(86, 104, 207);">Aprovar</button></a>
+                        <a href=""><button class="botao-alterar" style="background-color: rgb(207, 86, 98);">Reprovar</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        <!-- Fim - Aluno de exemplo -->
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Avaliação Somativa</p>
+    </footer>
+
+</body>
+</html>
